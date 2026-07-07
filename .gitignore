@@ -1,0 +1,6 @@
+node_modules
+src/gen
+dist
+
+.vscode/*
+!.vscode/tasks.json

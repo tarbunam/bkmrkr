@@ -1,0 +1,362 @@
+
+:root {
+    color-scheme: light dark;
+
+    --body-bg: light-dark(#eee, #0b0f1a);
+    --body-color: light-dark(#222, #f1f5f9);
+    --body-font-family: system-ui, "Segoe UI", Arial, Helvetica, sans-serif;
+    --body-font-size: normal;
+    --body-font-weight: 1rem;
+    --body-line-height: 1.5;
+
+    --border-width: 1px;
+    --border-radius: 0.375rem;
+    --border-color: light-dark(#ccc, #2d334a);
+    --border-color-active: #38bdf8;
+
+    --search-bg: light-dark(#fff, #161b2b);
+    --search-color: var(--body-color);
+    --search-border-width: 2px;
+    --search-border-color: var(--border-color);
+    --search-border-color-active: var(--border-color-active);
+
+    --search-pill-bg: #16f;
+    --search-pill-color: light-dark(#eee, var(--body-color));
+    --search-pill-radius: calc(2*var(--border-radius));
+
+    --search-item-bg-active: light-dark(#ddd, #242b3d);
+    --search-item-border-active: #38bdf8;
+
+    --bookmark-bg: light-dark(#ddd, rgba(22, 22, 22, 0.5));
+    --bookmark-color: var(--body-color);
+    --bookmark-border: light-dark(#bbb, var(--border-color));
+    --bookmark-url-color: light-dark(#777, #888);
+    --bookmark-tag-bg: light-dark(#aaa, #444);
+    --bookmark-tag-color: var(--body-color);
+    --bookmark-tag-radius: calc(2*var(--border-radius));
+
+    --bookmark-active-bg: light-dark(rgba(84, 143, 207, 0.5), #013);
+    --bookmark-active-color: var(--body-color);
+    --bookmark-active-border: var(--border-color-active);
+    --bookmark-active-url-color: light-dark(#777, #888);
+    --bookmark-active-tag-bg: #16f;
+    --bookmark-active-tag-color: light-dark(var(--body-bg), var(--body-color));
+
+    --dm-icon-size: 1.25rem;
+    --dm-border-radius: 1rem;
+    --dm-toggle-bg: #999;
+    --dm-toggle-border: #ccc;
+    --dm-toggle-active-bg: #16f;
+    --dm-toggle-hover-border: #16f;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    margin: 0;
+
+    font-family: var(--body-font-family);
+    font-size: var(--body-font-size);
+    font-weight: var(--body-font-weight);
+    line-height: var(--body-line-height);
+    color: var(--body-color);
+
+    background-color: var(--body-bg);
+
+    padding-top: 4.5rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 999;
+}
+
+nav h1 {
+    flex: 0 0 auto;
+    width: 25%;
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+#toggle-dark-mode {
+    flex: 0 0 auto;
+
+    display: flex;
+    margin-left: 2rem;
+
+    background-color: var(--dm-toggle-bg);
+
+    border: var(--border-width) solid var(--dm-toggle-border);
+    border-radius: var(--dm-border-radius);
+}
+#toggle-dark-mode:hover {
+    border: 1px solid var(--dm-toggle-hover-border);
+    cursor: pointer;
+}
+#dark-mode-icon, #light-mode-icon {
+    display: inline-block;
+    width: var(--dm-icon-size);
+    height: var(--dm-icon-size);
+    line-height: var(--dm-icon-size);
+    border-radius: var(--dm-border-radius);
+
+    padding: 0;
+    margin: 0;
+
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#dark-mode-icon {
+    background-size: 60%;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAACK0lEQVR4nO2awUtUURSHv4zRhZsKs6xIaFFECq1aVAs3givJ/oAI3FgQgRVkFLluEy0GGzT9P9RFalmr3ImJFZOtQqmxopGxnhw4wjDMzJv35j7feTAf/BYD8y7v475z59x3Bxo0MMth4B6wAkyTQI4DGeAP4GmWSBAHgBvARpGA5B9wlYRwAnhbIrCXNAmhG8hWkMirpHl6ga0KEpIxEsBF4FcVCUkXxukAvvpIrGGcg8B7HwnJc4xzpwYJyTUMcxLI1ShyHsNM1ighacMobcDfACKtGGUkgITkKEb5FFDEZI2cCSgh6ccgN0OIPMUgUyFEXmOQNyFECrrJMsVKCBFPt7qm2Awpsg40Y4hCSBFPezMzbNUh8lPbfhN8q0NEMgM0kdBVyyvJMxLW9XpV8jBukVuORPZmJrbH7JxDEclsBAvAFeCDjl2VVccysprdBVoc7Fpf6htNGfej3wVPHIsU/2jeD9HOdKtAvmS8Yb8LTwHbEclIdoAFYBQYAC4A7cAh3aTJ5+vAC+BzhTF+6/d9GY9QxEXStU5nZ8lxgaVsBt1ePzJw016ZDBKQFPDOwI17RZnT85nAdJY50IkrX4Bj1MElXSXilMjpMlw3fTEWfw7owSGXY3jMsq5molzN7NcCsBj1Ri2lbXpUdfMDuL2fnfNpPWd31c5IDWbifLUkXelj7UbDCEi3/QA4giHOAkPAhDaG6/qo/Ae+A8vAPPBK/3QgNdegAYbZBa1uGPzHeHJTAAAAAElFTkSuQmCC");
+    background-color: light-dark(var(--dm-toggle-bg), var(--dm-toggle-active-bg));
+}
+#light-mode-icon {
+    background-size: contain;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE4AAABOCAYAAACOqiAdAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEZklEQVR4nO2bS28cRRDHG8cSFkGYKxyACPMykddd/5olXGiTA4ggjsvLCQEcIMeQfIQI8zgRkBBccPIFoogzjwuBUx6AhEP4BDnnwQHJQcX2osmke3emzT5mtn5SSaP1dFW5trv6Ub3GKIqiKIqiKIqiKIqiDAvn3CyAZwGsyPPQDDUJ59wcgJ8B3PTyk3w2br8mHgCHckHrydq4/Zp4iOijYuDks3H7NfGQBi4NAOuBobqeqG56IKLVQOBeN9MAEe0B8BWAT6y191dpK8sPIjqTC9rpTqezo4oOsSm2xQfxxdQBa+3TRPR37h+/wsy7q+ph5seyLHs0od1usZnLj+LLU2bSIaIvA0PtSpZlTw7bttjIBy0nX5hJB90hcjMgvxtjZoZlV4YzgM2Q7VrMyrabX0LfusjDw7K7vLz8SMSm+HKfqQNcyDNergK4a1g2l5aWdgK4VgxaSn4dK1k33/SGzlVr7SuD2rTb7V0ADvu13Ekv8nxY/jaovdjwX9C/qWEUeXVoecdauyC9oc9rM0T0JoCLkaGWF3nnYL9cKbbEZtUlTK1g5oyIfisRsKL8Yq1lM40Q0csAricErTdT/sXMB8w0AeA1AFupQcvJFjO/aqYB7g7PG3160iUAJ4joiIh/vtTn/RtEBNNwZgD8GgnCJhE9H2vIzC8Q0R+xSWOYi+uxA+Bg5B//tt1u31Oi/TyA7yI63jBNBeElx2aZoOV0zId6HhFdME2k1Wo9FOkpz1XVBWBfSFeZRfKkVKPWZAPtj7vX5RAyVs7zO4LbJoJU+wAuB/S9G/F11lq73/vY83dt5NUz16175kt4eefPVDgS/zTVByL6LKDvg8CrdwD4JuLr2ZHWbYlob7/1lRxCBtqcCjh+JNUHAEcDtjeK71lrnxiwFlxJ9SHF6ZV+zsgRT6DNRuDdo9vw4VhA39fF9+RL7OertfYZMypcty5wNuLM6QpD9USqD0T0ecmhago1jHyP/3HkhwHOuTlmfjs/OUg1KuYIgPdGMDm80+eLXs1PDtbatxYWFu40k4619sHQ/lR2BAm6Xgr1IFnymCZCRBcCvUQWs/NldbRarXsB/BnQc940FWY+EMmL35cJngSNiH6IJPn9puGb/IuRRC09b1+sIYAXQz0t19uau8kXANCAA8zLfsZ8X8Q/BwPm5TozWzNFp79bAxamZUR0dMw0AaCz3aPzpue1KHJyG5ppSwTtfKOHZ6fT2SHbr0HlQT/bnisRtHO+l0UngsXFxbtrXR7Mbi1IXytTkJZFsqz+iei439tu+Ge5F/xAyYJ0r5q/WbuCNI/hCoT0tFpfgbB66SYN6DWvNEgvFqZBRHv+h6usctz9eOgkubFXWQVxVHoeEX1cNb/4esZ/NQI5hKxaFxCbYtv3/noEbbv4alQxR61uW3HTAfBhIEfpD0QGoT9JSkQDl4hU2IuBk6JQqr6pwTk3ly89SgmvFtWoScA5N8vMTqS2pxyKoiiKoiiKoiiKopha8A+aHxGR9wqqIQAAAABJRU5ErkJggg==");
+    background-color: light-dark(var(--dm-toggle-active-bg), var(--dm-toggle-bg));
+}
+
+#search-wrapper {
+    flex: 0 0 auto;
+    width: 50%;
+
+    display: flex;
+    align-items: center;
+
+    font-size: 1rem;
+    color: var(--search-color);
+    appearance: none;
+    background-color: var(--search-bg);
+    background-clip: padding-box;
+    border: var(--search-border-width) solid var(--search-border-color);
+    border-radius: var(--border-radius);
+    padding: 0 0.5em;
+}
+
+#search-wrapper:focus-within {
+    border-color: var(--search-border-color-active);
+}
+
+#search-wrapper input {
+    flex: 1;
+    font-size: 1rem;
+    padding: 10px 0;
+    outline: none;
+    appearance: none;
+    border: none;
+    color: var(--search-color);
+    background-color: var(--search-bg);
+    border-radius: var(--border-radius);
+}
+
+#engine-pill {
+    display: none;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0.1rem 0.5rem;
+    margin: 0 0.5rem;
+    margin-left: 0;
+
+    background-color: var(--search-pill-bg);
+    border-radius: var(--search-pill-radius);
+    color: var(--search-pill-color);
+}
+
+#search-results {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+    width: calc(50% - 1rem);
+
+    position: fixed;
+    top: calc(1.75rem + 1.75rem);
+    left: calc(25% + 0.5rem);
+    z-index: 999;
+
+    color: var(--search-color);
+    background-color: var(--search-bg);
+
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+#search-results li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    margin: 0;
+    padding: 0.3rem 1rem;
+    cursor: pointer;
+}
+
+#search-results > :first-child {
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+#search-results > :last-child {
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+#search-results span::before {
+    opacity: 0.4;
+    margin-right: 0.5rem;
+}
+
+#search-results .history span::before {
+    content: "\1F552";
+}
+
+#search-results .engine span::before {
+    content: "\1F50E";
+}
+
+#search-results .bookmark span::before {
+    content: "\1F516";
+}
+
+#search-results li:hover, #search-results li.active {
+    background-color: var(--search-item-bg-active);
+    border-left: 3px solid var(--search-item-border-active);
+}
+
+#search-results li:hover span, #search-results li.active span {
+    margin-left: -3px;
+}
+
+
+#search-results cite {
+    font-size: 0.9rem;
+    max-width: 25%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-style: italic;
+    opacity: 0.4;
+}
+
+
+main {
+    width: 100%;
+    margin: 0;
+}
+
+#bookmarks {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: -1rem;
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    padding: 0 1rem;
+}
+
+#bookmarks > * {
+    flex: 0 0 auto;
+    width: 33.33333333%;
+
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+    margin-top: 1rem;
+}
+
+@media (min-width: 992px) {
+    #bookmarks > * {
+        width: 25%;
+    }
+}
+
+
+a, a:hover, a:visited {
+    color: var(--body-text);
+    text-decoration: none;
+}
+
+.bookmark {
+    scroll-margin: 1rem;
+}
+
+.bookmark:hover, .bookmark.active {
+    --bookmark-bg: var(--bookmark-active-bg);
+    --bookmark-color: var(--bookmark-active-color);
+    --bookmark-border: var(--bookmark-active-border);
+    --bookmark-url-color: var(--bookmark-active-url-color);
+    --bookmark-tag-bg: var(--bookmark-active-tag-bg);
+    --bookmark-tag-color: var(--bookmark-active-tag-color);
+}
+
+.bookmark > a {
+    display: block;
+    color: var(--bookmark-color);
+    background-color: var(--bookmark-bg);
+    border: var(--border-width) solid var(--bookmark-border);
+    border-radius: var(--border-radius);
+    padding: 0.25em 0.5em;
+}
+
+.bookmark h5, .bookmark h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+    line-height: 1.2;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bookmark h5 {
+    font-size: 1.25rem;
+}
+
+.bookmark h6 {
+    color: var(--bookmark-url-color);
+    font-size: 1rem;
+}
+
+.bookmark ul {
+    padding: 0;
+    margin: 0.25em 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.bookmark li {
+    display: block;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.1rem 0.5rem;
+    margin: 0 0.25rem;
+
+    background-color: var(--bookmark-tag-bg);
+    border-radius: var(--bookmark-tag-radius);
+    color: var(--bookmark-tag-color);
+}

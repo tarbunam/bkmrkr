@@ -1,0 +1,27 @@
+{
+  "name": "bkmrkr",
+  "version": "1.0.0",
+  "description": "An overly complicated means of storing bookmarks",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node ./scripts/generate-config.js",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.62.1",
+    "@typescript-eslint/parser": "^8.62.1",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.6.0",
+    "nunjucks": "^3.2.4",
+    "smol-toml": "^1.7.0",
+    "ts-loader": "^9.6.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.3",
+    "vite-plugin-singlefile": "^2.3.3"
+  },
+  "dependencies": {
+    "@leeoniya/ufuzzy": "^1.0.19"
+  }
+}

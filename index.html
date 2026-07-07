@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmarks</title>
+    <link rel="stylesheet" href="./src/styles/main.css"/>
+</head>
+<body>
+    <nav>
+      <h1>Bookmarker</h1>
+      <div id="search-wrapper">
+        <div id="engine-pill">google</div>
+        <input id="search" type="search" placeholder="Search" autofocus autocomplete="off"/>
+      </div>
+      <div>
+        <a id="toggle-dark-mode" title="Toggle Dark Mode">
+          <span id="light-mode-icon"></span>
+          <span id="dark-mode-icon"></span>
+        </a>
+      </div>
+    </nav>
+    <ul id="search-results"></ul>
+    <main>
+      <div id="bookmarks"></div>
+    </main>
+    <section id="templates" >
+      <template id="tpl-bookmark">
+        <div class="bookmark">
+          <a href="#" target="_blank" referrerpolicy="no-referrer">
+            <h5 class="title">Title</h5>
+            <ul class="tags"></ul>
+            <h6 class="url" title="">https://example.com</h6>
+          </a>
+        </div>
+      </template>
+    </section>
+  <script defer type="module" src="./src/index.ts"></script>
+</body>
+</html>

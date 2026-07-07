@@ -1,0 +1,17 @@
+schema = "1.0"
+
+
+[[engines]]
+shortcut = "gh"
+title = "GitHub"
+url = "https://github.com/search?q=%s"
+
+[[engines]]
+shortcut = "g"
+title = "Google"
+url = "https://google.com/search?q=%s"
+
+[[engines]]
+shortcut = "r"
+title = "Reddit"
+url = "https://google.com/search?q=site%3Areddit.com+%s"

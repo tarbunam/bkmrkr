@@ -1,0 +1,16 @@
+schema = "1.0"
+
+[[bookmarks]]
+title = "Google"
+url = "https://www.google.com"
+tags = ["search"]
+
+[[bookmarks]]
+title = "Reddit"
+url = "https://www.reddit.com"
+tags = ["social"]
+
+[[bookmarks]]
+title = "Wikipedia"
+url = "https://www.wikipedia.org"
+tags = ["wiki"]

@@ -1,0 +1,12 @@
+import { BookmarkManager } from "../bookmarks"
+import { EngineManager } from "../engines"
+
+
+export function loadConfiguration() {
+    {% for item in engines %}
+    EngineManager.add({{ item | toJson | safe }});
+    {% endfor %}
+    {% for item in bookmarks %}
+    BookmarkManager.add({{ item | toJson | safe }})
+    {% endfor %}
+}
